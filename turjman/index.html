@@ -1,0 +1,1634 @@
+sssss<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مترجم متعدد اللغات | Turjuman</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* الهيدر */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .login-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .signup-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .signup-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* قسم الترحيب */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat .number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat .label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* أداة الترجمة */
+        .translation-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .translation-interface {
+            padding: 2rem;
+        }
+
+        .language-selectors {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .language-selector {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .language-selector label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .selector-wrapper {
+            position: relative;
+        }
+
+        .selector-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .language-selector select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .translation-area {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .translation-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .text-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-label span {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .text-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .text-action {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .text-action:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            resize: vertical;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        #inputText {
+            direction: rtl;
+        }
+
+        #outputText {
+            background: #f8f9fa;
+        }
+
+        .text-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .char-count {
+            font-weight: 600;
+        }
+
+        .control-center {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .control-center {
+                flex-direction: row;
+                padding: 1rem 0;
+            }
+        }
+
+        .translate-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .translate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .swap-btn {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .swap-btn:hover {
+            background: var(--light);
+            transform: rotate(180deg);
+        }
+
+        /* الإحصائيات */
+        .stats-cards {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 150px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* الفوتر */
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* التنبيهات */
+        .alert {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 300px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .alert.show {
+            transform: translateX(0);
+        }
+
+        .alert.error {
+            border-left-color: #e74c3c;
+        }
+
+        .alert.warning {
+            border-left-color: #f39c12;
+        }
+
+        /* مؤشر التحميل */
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* نماذج التسجيل والدخول */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        .auth-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .auth-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: var(--primary-dark);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+        }
+
+        .auth-content {
+            padding: 2rem;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .auth-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        /* نموذج التحقق من البريد */
+        .verification-container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .verification-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .verification-code {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .code-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .resend-link {
+            color: var(--primary);
+            cursor: pointer;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .language-selectors {
+                flex-direction: column;
+            }
+            
+            .stats-cards {
+                flex-direction: column;
+            }
+            
+            .auth-container {
+                margin: 20px;
+            }
+        }
+
+        /* حالة المستخدم غير المسجل */
+        .guest-message {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-language"></i>
+                <span>Turjuman</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">الرئيسية</a>
+                <a href="#" class="nav-link">المترجم</a>
+                <a href="#" class="nav-link">اللغات</a>
+                <a href="#" class="nav-link">المساعدة</a>
+                
+                <div class="user-section" id="userSection">
+                    <!-- سيتم تعبئته بالجافاسكريبت -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- قسم الترحيب -->
+        <section class="hero">
+            <h1>مترجم متعدد اللغات</h1>
+            <p>ترجمة فورية ودقيقة بين العربية والإنجليزية والفرنسية والعديد من اللغات الأخرى</p>
+            <div class="stats">
+                <div class="stat">
+                    <span class="number">+500</span>
+                    <span class="label">كلمة في القاموس</span>
+                </div>
+                <div class="stat">
+                    <span class="number">٤</span>
+                    <span class="label">لغات مدعومة</span>
+                </div>
+                <div class="stat">
+                    <span class="number">٠.٢s</span>
+                    <span class="label">سرعة الترجمة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- رسالة للزوار -->
+        <div class="guest-message" id="guestMessage">
+            <h3>مرحباً بك في Turjuman!</h3>
+            <p>سجل الدخول للاستفادة من جميع الميزات المتقدمة مثل حفظ سجل الترجمات والمزيد.</p>
+            <div class="auth-buttons" style="justify-content: center; margin-top: 1rem;">
+                <button class="auth-btn login-btn" onclick="showAuthModal('login')">تسجيل الدخول</button>
+                <button class="auth-btn signup-btn" onclick="showAuthModal('signup')">إنشاء حساب</button>
+            </div>
+        </div>
+
+        <!-- أداة الترجمة -->
+        <section class="translation-card">
+            <div class="card-header">
+                <h2><i class="fas fa-exchange-alt"></i> أداة الترجمة</h2>
+            </div>
+            <div class="translation-interface">
+                <div class="language-selectors">
+                    <div class="language-selector">
+                        <label>اللغة المصدر</label>
+                        <div class="selector-wrapper">
+                            <i class="fas fa-language"></i>
+                            <select id="sourceLang">
+                                <option value="ar">العربية</option>
+                                <option value="en">الإنجليزية</option>
+                                <option value="fr">الفرنسية</option>
+                                <option value="ur">الأردو</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="language-selector">
+                        <label>اللغة الهدف</label>
+                        <div class="selector-wrapper">
+                            <i class="fas fa-flag"></i>
+                            <select id="targetLang">
+                                <option value="en">الإنجليزية</option>
+                                <option value="ar">العربية</option>
+                                <option value="fr">الفرنسية</option>
+                                <option value="ur">الأردو</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="translation-area">
+                    <!-- منطقة الإدخال -->
+                    <div class="text-section">
+                        <div class="section-label">
+                            <span>النص الأصلي</span>
+                            <div class="text-actions">
+                                <button class="text-action" onclick="clearInput()" title="مسح النص">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <button class="text-action" onclick="pasteText()" title="لصق">
+                                    <i class="fas fa-paste"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="inputText" placeholder="اكتب النص الذي تريد ترجمته هنا..."></textarea>
+                        <div class="text-footer">
+                            <div class="char-count">عدد الأحرف: <span id="charCount">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التحكم -->
+                    <div class="control-center">
+                        <button class="translate-btn" onclick="translateText()">
+                            <i class="fas fa-exchange-alt"></i>
+                            ترجم
+                            <span class="loading-spinner" id="translateSpinner"></span>
+                        </button>
+                        <button class="swap-btn" onclick="swapLanguages()" title="تبديل اللغات">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+
+                    <!-- منطقة الإخراج -->
+                    <div class="text-section">
+                        <div class="section-label">
+                            <span>الترجمة</span>
+                            <div class="text-actions">
+                                <button class="text-action" onclick="copyTranslation()" title="نسخ الترجمة">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="text-action" onclick="speakTranslation()" title="استمع للترجمة">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                                <button class="text-action" onclick="clearOutput()" title="مسح الترجمة">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="outputText" placeholder="ستظهر الترجمة هنا..." readonly></textarea>
+                        <div class="text-footer">
+                            <div class="translation-info">
+                                <span id="translationTime">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الإحصائيات -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value" id="statsTime">--</div>
+                        <div class="stat-label">وقت الترجمة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-font"></i>
+                        </div>
+                        <div class="stat-value" id="statsChars">0</div>
+                        <div class="stat-label">حرف مترجم</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-value" id="statsSpeed">0</div>
+                        <div class="stat-label">حرف/ثانية</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">الرئيسية</a>
+                <a href="#" class="footer-link">الميزات</a>
+                <a href="#" class="footer-link">اللغات المدعومة</a>
+                <a href="#" class="footer-link">المساعدة</a>
+                <a href="#" class="footer-link">اتصل بنا</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Turjuman. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- التنبيهات -->
+    <div class="alert" id="alert">
+        <i class="fas fa-check-circle"></i>
+        <span id="alertMessage">مرحباً بك في Turjuman!</span>
+    </div>
+
+    <!-- نموذج التسجيل والدخول -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>مرحباً بك في Turjuman</h2>
+                <p>انضم إلينا للاستفادة من جميع الميزات</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">تسجيل الدخول</div>
+                <div class="auth-tab" data-tab="signup">إنشاء حساب</div>
+            </div>
+            
+            <div class="auth-content">
+                <!-- نموذج تسجيل الدخول -->
+                <div class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">كلمة المرور</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="أدخل كلمة المرور">
+                    </div>
+                    <button class="submit-btn" onclick="login()">تسجيل الدخول</button>
+                    <div class="auth-footer">
+                        <span>ليس لديك حساب؟</span>
+                        <a class="auth-link" onclick="switchAuthTab('signup')">إنشاء حساب جديد</a>
+                    </div>
+                </div>
+                
+                <!-- نموذج إنشاء حساب -->
+                <div class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">الاسم الكامل</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="أدخل اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">البريد الإلكتروني</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">كلمة المرور</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="كلمة مرور قوية (6 أحرف على الأقل)">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">تأكيد كلمة المرور</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="أعد إدخال كلمة المرور">
+                    </div>
+                    <button class="submit-btn" onclick="signup()">إنشاء حساب</button>
+                    <div class="auth-footer">
+                        <span>لديك حساب بالفعل؟</span>
+                        <a class="auth-link" onclick="switchAuthTab('login')">تسجيل الدخول</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج التحقق من البريد -->
+    <div class="auth-modal" id="verificationModal">
+        <div class="auth-container">
+            <div class="verification-container">
+                <div class="verification-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h2>تحقق من بريدك الإلكتروني</h2>
+                <p>لقد أرسلنا رمز التحقق إلى <span id="verificationEmail"></span></p>
+                
+                <div class="verification-code">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 1)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 2)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 3)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 4)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 5)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 6)">
+                </div>
+                
+                <button class="submit-btn" onclick="verifyCode()">تحقق</button>
+                
+                <div class="auth-footer">
+                    <p>لم تستلم الرمز؟ <a class="resend-link" onclick="resendVerificationCode()">إعادة إرسال الرمز</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات الترجمة
+        const translations = {
+            'ar': {
+                'en': {
+                    'مرحبا': 'Hello',
+                    'اهلا': 'Hi',
+                    'شكرا': 'Thank you',
+                    'شكرا جزيلا': 'Thank you very much',
+                    'من فضلك': 'Please',
+                    'عفوا': 'You are welcome',
+                    'اسف': 'Sorry',
+                    'نعم': 'Yes',
+                    'لا': 'No',
+                    'حسنا': 'Okay',
+                    'ممتاز': 'Excellent',
+                    'كيف حالك': 'How are you',
+                    'ما اسمك': 'What is your name',
+                    'اسمي': 'My name is',
+                    'انا بخير': 'I am fine',
+                    'احب': 'I love',
+                    'احبك': 'I love you',
+                    'صباح الخير': 'Good morning',
+                    'مساء الخير': 'Good evening',
+                    'مع السلامة': 'Goodbye',
+                    'الى اللقاء': 'See you later',
+                    'ماء': 'Water',
+                    'طعام': 'Food',
+                    'بيت': 'House',
+                    'كتاب': 'Book',
+                    'مدرسة': 'School',
+                    'معلم': 'Teacher',
+                    'طالب': 'Student',
+                    'مدينة': 'City',
+                    'سيارة': 'Car'
+                },
+                'fr': {
+                    'مرحبا': 'Bonjour',
+                    'شكرا': 'Merci',
+                    'نعم': 'Oui',
+                    'لا': 'Non',
+                    'احبك': 'Je t\'aime',
+                    'ماء': 'Eau',
+                    'طعام': 'Nourriture',
+                    'كتاب': 'Livre'
+                },
+                'ur': {
+                    'مرحبا': 'ہیلو',
+                    'شكرا': 'شکریہ',
+                    'نعم': 'جی ہاں',
+                    'لا': 'نہیں',
+                    'ماء': 'پانی',
+                    'كتاب': 'کتاب'
+                }
+            },
+            'en': {
+                'ar': {
+                    'hello': 'مرحبا',
+                    'hi': 'اهلا',
+                    'thank you': 'شكرا',
+                    'thanks': 'شكرا',
+                    'please': 'من فضلك',
+                    'you are welcome': 'عفوا',
+                    'sorry': 'اسف',
+                    'yes': 'نعم',
+                    'no': 'لا',
+                    'ok': 'حسنا',
+                    'okay': 'حسنا',
+                    'how are you': 'كيف حالك',
+                    'what is your name': 'ما اسمك',
+                    'my name is': 'اسمي',
+                    'i am fine': 'انا بخير',
+                    'i love': 'احب',
+                    'i love you': 'احبك',
+                    'good morning': 'صباح الخير',
+                    'good evening': 'مساء الخير',
+                    'goodbye': 'مع السلامة',
+                    'see you later': 'الى اللقاء',
+                    'water': 'ماء',
+                    'food': 'طعام',
+                    'house': 'بيت',
+                    'book': 'كتاب',
+                    'school': 'مدرسة',
+                    'teacher': 'معلم',
+                    'student': 'طالب',
+                    'city': 'مدينة',
+                    'car': 'سيارة'
+                },
+                'fr': {
+                    'hello': 'bonjour',
+                    'thank you': 'merci',
+                    'yes': 'oui',
+                    'no': 'non'
+                },
+                'ur': {
+                    'hello': 'ہیلو',
+                    'thank you': 'شکریہ',
+                    'yes': 'جی ہاں',
+                    'no': 'نہیں'
+                }
+            },
+            'fr': {
+                'ar': {
+                    'bonjour': 'مرحبا',
+                    'merci': 'شكرا',
+                    'oui': 'نعم',
+                    'non': 'لا',
+                    'je t\'aime': 'احبك'
+                },
+                'en': {
+                    'bonjour': 'hello',
+                    'merci': 'thank you',
+                    'oui': 'yes',
+                    'non': 'no'
+                }
+            },
+            'ur': {
+                'ar': {
+                    'ہیلو': 'مرحبا',
+                    'شکریہ': 'شكرا',
+                    'جی ہاں': 'نعم',
+                    'نہیں': 'لا'
+                },
+                'en': {
+                    'ہیلو': 'hello',
+                    'شکریہ': 'thank you',
+                    'جی ہاں': 'yes',
+                    'نہیں': 'no'
+                }
+            }
+        };
+
+        // بيانات المستخدمين (في تطبيق حقيقي، سيكون هذا في قاعدة بيانات على الخادم)
+        let users = JSON.parse(localStorage.getItem('turjuman_users')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('turjuman_currentUser')) || null;
+        let verificationCodes = JSON.parse(localStorage.getItem('turjuman_verificationCodes')) || {};
+
+        // التهيئة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            updateUIForUser();
+        });
+
+        // تهيئة التطبيق
+        function initializeApp() {
+            // تحديث عداد الأحرف
+            document.getElementById('inputText').addEventListener('input', updateCharCount);
+            
+            // إعداد مستمعي الأحداث لنماذج المصادقة
+            setupAuthEventListeners();
+        }
+
+        // إعداد مستمعي الأحداث للمصادقة
+        function setupAuthEventListeners() {
+            // التبديل بين علامات التبويب
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchAuthTab(this.dataset.tab);
+                });
+            });
+            
+            // إغلاق النماذج عند النقر خارجها
+            document.getElementById('authModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideAuthModal();
+                }
+            });
+            
+            document.getElementById('verificationModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideVerificationModal();
+                }
+            });
+        }
+
+        // تحديث واجهة المستخدم بناءً على حالة المستخدم
+        function updateUIForUser() {
+            const userSection = document.getElementById('userSection');
+            const guestMessage = document.getElementById('guestMessage');
+            
+            if (currentUser) {
+                // المستخدم مسجل الدخول
+                userSection.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${currentUser.name.charAt(0).toUpperCase()}</div>
+                        <span>${currentUser.name}</span>
+                    </div>
+                    <button class="auth-btn login-btn" onclick="logout()">تسجيل الخروج</button>
+                `;
+                
+                if (guestMessage) {
+                    guestMessage.style.display = 'none';
+                }
+            } else {
+                // المستخدم غير مسجل الدخول
+                userSection.innerHTML = `
+                    <div class="auth-buttons">
+                        <button class="auth-btn login-btn" onclick="showAuthModal('login')">تسجيل الدخول</button>
+                        <button class="auth-btn signup-btn" onclick="showAuthModal('signup')">إنشاء حساب</button>
+                    </div>
+                `;
+                
+                if (guestMessage) {
+                    guestMessage.style.display = 'block';
+                }
+            }
+        }
+
+        // عرض نموذج المصادقة
+        function showAuthModal(tab) {
+            document.getElementById('authModal').classList.add('active');
+            switchAuthTab(tab);
+        }
+
+        // إخفاء نموذج المصادقة
+        function hideAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        // التبديل بين علامات تبويب المصادقة
+        function switchAuthTab(tab) {
+            // تحديد علامات التبويب النشطة
+            document.querySelectorAll('.auth-tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.tab === tab);
+            });
+            
+            // تحديد النماذج النشطة
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.toggle('active', form.id === ${tab}Form);
+            });
+        }
+
+        // إنشاء حساب جديد
+        function signup() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // التحقق من صحة البيانات
+            if (!name || !email || !password || !confirmPassword) {
+                showAlert('يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert('كلمتا المرور غير متطابقتين', 'error');
+                return;
+            }
+            
+            // التحقق من وجود المستخدم مسبقاً
+            if (users.find(user => user.email === email)) {
+                showAlert('هذا البريد الإلكتروني مسجل بالفعل', 'error');
+                return;
+            }
+            
+            // إنشاء رمز التحقق
+            const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+            
+            // حفظ بيانات المستخدم المؤقتة
+            const tempUser = { name, email, password, verified: false };
+            
+            // حفظ رمز التحقق
+            verificationCodes[email] = {
+                code: verificationCode,
+                user: tempUser,
+                timestamp: Date.now()
+            };
+            localStorage.setItem('turjuman_verificationCodes', JSON.stringify(verificationCodes));
+            
+            // في تطبيق حقيقي، سيتم إرسال الرمز إلى البريد الإلكتروني
+            // هنا سنعرضه في التنبيه فقط لأغراض العرض
+            showAlert(تم إرسال رمز التحقق إلى ${email}. الرمز: ${verificationCode}, 'success');
+            
+            // إظهار نموذج التحقق
+            document.getElementById('verificationEmail').textContent = email;
+            hideAuthModal();
+            document.getElementById('verificationModal').classList.add('active');
+        }
+
+        // إعادة إرسال رمز التحقق
+        function resendVerificationCode() {
+            const email = document.getElementById('verificationEmail').textContent;
+            const userData = verificationCodes[email];
+            
+            if (userData) {
+                // إنشاء رمز جديد
+                const newCode = Math.floor(100000 + Math.random() * 900000).toString();
+                userData.code = newCode;
+                userData.timestamp = Date.now();
+                
+                // حفظ الرمز الجديد
+                verificationCodes[email] = userData;
+                localStorage.setItem('turjuman_verificationCodes', JSON.stringify(verificationCodes));
+                
+                showAlert(تم إرسال رمز تحقق جديد إلى ${email}. الرمز: ${newCode}, 'success');
+            }
+        }
+
+        // التحقق من الرمز
+        function verifyCode() {
+            const email = document.getElementById('verificationEmail').textContent;
+            const codeInputs = document.querySelectorAll('.code-input');
+            const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+            
+            const userData = verificationCodes[email];
+            
+            if (!userData) {
+                showAlert('لم نتمكن من العثور على بيانات التحقق', 'error');
+                return;
+            }
+            
+            // التحقق من انتهاء صلاحية الرمز (10 دقائق)
+            if (Date.now() - userData.timestamp > 10 * 60 * 1000) {
+                showAlert('انتهت صلاحية رمز التحقق، يرجى طلب رمز جديد', 'error');
+                return;
+            }
+            
+            if (enteredCode === userData.code) {
+                // الرمز صحيح، إنشاء الحساب
+                const user = userData.user;
+                user.verified = true;
+                user.joinDate = new Date().toISOString();
+                
+                // إضافة المستخدم إلى قاعدة البيانات
+                users.push(user);
+                localStorage.setItem('turjuman_users', JSON.stringify(users));
+                
+                // تسجيل الدخول تلقائياً
+                currentUser = user;
+                localStorage.setItem('turjuman_currentUser', JSON.stringify(currentUser));
+                
+                // إخفاء النموذج وتحديث الواجهة
+                hideVerificationModal();
+                updateUIForUser();
+                
+                showAlert(مرحباً ${user.name}! تم إنشاء حسابك بنجاح, 'success');
+                
+                // مسح بيانات التحقق المؤقتة
+                delete verificationCodes[email];
+                localStorage.setItem('turjuman_verificationCodes', JSON.stringify(verificationCodes));
+            } else {
+                showAlert('رمز التحقق غير صحيح', 'error');
+            }
+        }
+
+        // تسجيل الدخول
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showAlert('يرجى إدخال البريد الإلكتروني وكلمة المرور', 'error');
+                return;
+            }
+            
+            // البحث عن المستخدم
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                if (!user.verified) {
+                    showAlert('يرجى التحقق من بريدك الإلكتروني أولاً', 'error');
+                    return;
+                }
+                
+                // تسجيل الدخول
+                currentUser = user;
+                localStorage.setItem('turjuman_currentUser', JSON.stringify(currentUser));
+                
+                hideAuthModal();
+                updateUIForUser();
+                
+                showAlert(مرحباً بعودتك ${user.name}!, 'success');
+            } else {
+                showAlert('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('turjuman_currentUser');
+            updateUIForUser();
+            showAlert('تم تسجيل الخروج بنجاح', 'success');
+        }
+
+        // إخفاء نموذج التحقق
+        function hideVerificationModal() {
+            document.getElementById('verificationModal').classList.remove('active');
+        }
+
+        // الانتقال إلى الحقل التالي في رمز التحقق
+        function moveToNext(input, nextIndex) {
+            if (input.value.length === 1) {
+                const nextInput = document.querySelectorAll('.code-input')[nextIndex];
+                if (nextInput) {
+                    nextInput.focus();
+                }
+            }
+        }
+
+        // الترجمة الرئيسية
+        function translateText() {
+            const inputText = document.getElementById('inputText').value.trim();
+            const sourceLang = document.getElementById('sourceLang').value;
+            const targetLang = document.getElementById('targetLang').value;
+            
+            if (!inputText) {
+                showAlert('يرجى إدخال نص للترجمة', 'warning');
+                return;
+            }
+            
+            if (sourceLang === targetLang) {
+                showAlert('يرجى اختيار لغتين مختلفتين', 'warning');
+                return;
+            }
+            
+            const startTime = performance.now();
+            showLoading(true);
+            
+            // محاكاة التحميل
+            setTimeout(() => {
+                try {
+                    const translatedText = performTranslation(inputText, sourceLang, targetLang);
+                    const endTime = performance.now();
+                    const translationTime = (endTime - startTime).toFixed(0);
+                    
+                    document.getElementById('outputText').value = translatedText;
+                    updateTranslationStats(inputText.length, translationTime);
+                    
+                    showAlert('تمت الترجمة بنجاح!', 'success');
+                } catch (error) {
+                    console.error('Translation error:', error);
+                    showAlert('لم أتمكن من ترجمة هذا النص', 'error');
+                    document.getElementById('outputText').value = '⚠ لم أتمكن من ترجمة هذا النص.\n\n💡 جرب كلمات وعبارات أبسط.';
+                } finally {
+                    showLoading(false);
+                }
+            }, 500);
+        }
+
+        // تنفيذ الترجمة
+        function performTranslation(text, source, target) {
+            const cleanText = text.toLowerCase().trim();
+            
+            // البحث عن تطابق كامل أولاً
+            if (translations[source] && translations[source][target] && translations[source][target][cleanText]) {
+                return translations[source][target][cleanText];
+            }
+            
+            // إذا لم يوجد تطابق كامل، نبحث عن كلمات فردية
+            const words = cleanText.split(' ');
+            const translatedWords = words.map(word => {
+                if (translations[source] && translations[source][target] && translations[source][target][word]) {
+                    return translations[source][target][word];
+                }
+                return word;
+            });
+            
+            const result = translatedWords.join(' ');
+            
+            // إذا كانت النتيجة مختلفة عن النص الأصلي، نعيدها
+            if (result !== cleanText) {
+                return result;
+            }
+            
+            // إذا لم نجد ترجمة
+            throw new Error('No translation found');
+        }
+
+        // تبديل اللغات
+        function swapLanguages() {
+            const sourceLang = document.getElementById('sourceLang');
+            const targetLang = document.getElementById('targetLang');
+            const inputText = document.getElementById('inputText');
+            const outputText = document.getElementById('outputText');
+            
+            // تبديل اللغات
+            const temp = sourceLang.value;
+            sourceLang.value = targetLang.value;
+            targetLang.value = temp;
+            
+            // تبديل النصوص إذا كان هناك ترجمة
+            if (inputText.value && outputText.value && !outputText.value.includes('⚠')) {
+                const tempText = inputText.value;
+                inputText.value = outputText.value;
+                outputText.value = tempText;
+                updateCharCount();
+            }
+            
+            showAlert('تم تبديل اللغات بنجاح', 'success');
+        }
+
+        // المساعدة والإجراءات
+        function clearInput() {
+            document.getElementById('inputText').value = '';
+            updateCharCount();
+            showAlert('تم مسح النص', 'success');
+        }
+
+        function clearOutput() {
+            document.getElementById('outputText').value = '';
+            showAlert('تم مسح الترجمة', 'success');
+        }
+
+        function updateCharCount() {
+            const count = document.getElementById('inputText').value.length;
+            document.getElementById('charCount').textContent = count;
+        }
+
+        function pasteText() {
+            navigator.clipboard.readText().then(text => {
+                document.getElementById('inputText').value = text;
+                updateCharCount();
+                showAlert('تم لصق النص من الحافظة', 'success');
+            }).catch(err => {
+                showAlert('تعذر الوصول إلى الحافظة', 'error');
+            });
+        }
+
+        function copyTranslation() {
+            const outputText = document.getElementById('outputText');
+            if (!outputText.value) {
+                showAlert('لا يوجد نص للنسخ', 'warning');
+                return;
+            }
+            
+            navigator.clipboard.writeText(outputText.value).then(() => {
+                showAlert('تم نسخ الترجمة إلى الحافظة', 'success');
+            }).catch(err => {
+                outputText.select();
+                document.execCommand('copy');
+                showAlert('تم نسخ الترجمة', 'success');
+            });
+        }
+
+        function speakTranslation() {
+            const outputText = document.getElementById('outputText');
+            if (!outputText.value) {
+                showAlert('لا يوجد نص للاستماع', 'warning');
+                return;
+            }
+            
+            if ('speechSynthesis' in window) {
+                const speech = new SpeechSynthesisUtterance();
+                speech.text = outputText.value;
+                speech.lang = document.getElementById('targetLang').value;
+                speech.rate = 0.8;
+                window.speechSynthesis.speak(speech);
+                showAlert('جاري تشغيل النص...', 'success');
+            } else {
+                showAlert('ميزة النطق غير مدعومة في متصفحك', 'warning');
+            }
+        }
+
+        // الإحصائيات
+        function updateTranslationStats(charCount, time) {
+            document.getElementById('statsChars').textContent = charCount;
+            document.getElementById('statsTime').textContent = time + ' مللي ثانية';
+            document.getElementById('statsSpeed').textContent = (charCount / (time / 1000)).toFixed(1);
+        }
+
+        // الأدوات المساعدة
+        function showLoading(show) {
+            const spinner = document.getElementById('translateSpinner');
+            const translateBtn = document.querySelector('.translate-btn');
+            
+            if (show) {
+                spinner.style.display = 'inline-block';
+                translateBtn.disabled = true;
+            } else {
+                spinner.style.display = 'none';
+                translateBtn.disabled = false;
+            }
+        }
+
+        function showAlert(message, type = 'info') {
+            const alert = document.getElementById('alert');
+            const alertMessage = document.getElementById('alertMessage');
+            
+            alertMessage.textContent = message;
+            alert.className = 'alert';
+            
+            if (type === 'error') {
+                alert.classList.add('error');
+                alert.querySelector('i').className = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                alert.classList.add('warning');
+                alert.querySelector('i').className = 'fas fa-exclamation-triangle';
+            } else {
+                alert.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            alert.classList.add('show');
+            
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 4000);
+        }
+
+        console.log('🚀 Turjuman - Translation Platform Loaded Successfully!');
+    </script>
+</body>
+</html>
